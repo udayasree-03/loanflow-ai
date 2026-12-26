@@ -1,0 +1,422 @@
+{
+  "dataset_name": "LoanFlow AI Synthetic Indian Mortgage Dataset",
+  "currency": "INR",
+  "total_applications": 10,
+  "applications": [
+    {
+      "application_id": "APP01",
+      "folder": "APP01_aarav_sharma",
+      "scenario": "normal_salaried",
+      "scenario_description": "Normal salaried applicant with consistent payslips, matching bank salary credits, and matching Form 16.",
+      "borrower": {
+        "name": "Aarav Sharma",
+        "pan": "ABCDS4102K",
+        "city": "Bengaluru, Karnataka",
+        "employment_type": "salaried",
+        "employer_name": "Sahyadri Cloud Technologies Pvt Ltd",
+        "designation": "Senior Software Engineer"
+      },
+      "loan_request": {
+        "currency": "INR",
+        "proposed_loan_amount_inr": 4500000,
+        "property_value_inr": 6000000
+      },
+      "ground_truth_financials": {
+        "monthly_gross_income_inr": 150000.0,
+        "monthly_net_payslip_inr": 127800,
+        "annual_form16_gross_inr": 1800000,
+        "existing_monthly_emi_inr": 12500.0
+      },
+      "available_documents": {
+        "payslips": [
+          "data/synthetic/applications/APP01_aarav_sharma/payslip_1_october_2025.pdf",
+          "data/synthetic/applications/APP01_aarav_sharma/payslip_2_november_2025.pdf",
+          "data/synthetic/applications/APP01_aarav_sharma/payslip_3_december_2025.pdf"
+        ],
+        "bank_statement": "data/synthetic/applications/APP01_aarav_sharma/bank_statement_oct_dec_2025.pdf",
+        "form_16": "data/synthetic/applications/APP01_aarav_sharma/form16_fy2024_25.pdf"
+      },
+      "requires_ocr": false,
+      "expected_discrepancies": []
+    },
+    {
+      "application_id": "APP02",
+      "folder": "APP02_priya_nair",
+      "scenario": "payslip_bank_mismatch",
+      "scenario_description": "Payslip net pay is Rs. 1,19,000/month, but bank statement only receives Rs. 92,000/month salary credits.",
+      "borrower": {
+        "name": "Priya Nair",
+        "pan": "BCDEF5219M",
+        "city": "Mumbai, Maharashtra",
+        "employment_type": "salaried",
+        "employer_name": "Kaveri FinServe Pvt Ltd",
+        "designation": "Product Manager"
+      },
+      "loan_request": {
+        "currency": "INR",
+        "proposed_loan_amount_inr": 5200000,
+        "property_value_inr": 7000000
+      },
+      "ground_truth_financials": {
+        "monthly_gross_income_inr": 140000.0,
+        "monthly_net_payslip_inr": 119000,
+        "annual_form16_gross_inr": 1680000,
+        "existing_monthly_emi_inr": 0.0
+      },
+      "available_documents": {
+        "payslips": [
+          "data/synthetic/applications/APP02_priya_nair/payslip_1_october_2025.pdf",
+          "data/synthetic/applications/APP02_priya_nair/payslip_2_november_2025.pdf",
+          "data/synthetic/applications/APP02_priya_nair/payslip_3_december_2025.pdf"
+        ],
+        "bank_statement": "data/synthetic/applications/APP02_priya_nair/bank_statement_oct_dec_2025.pdf",
+        "form_16": "data/synthetic/applications/APP02_priya_nair/form16_fy2024_25.pdf"
+      },
+      "requires_ocr": false,
+      "expected_discrepancies": [
+        {
+          "type": "payslip_bank_salary_mismatch",
+          "severity": "high",
+          "details": "Payslip Net Pay is Rs. 1,19,000.00/month while bank statement salary credits are Rs. 92,000.00/month (-22.69% variance)."
+        }
+      ]
+    },
+    {
+      "application_id": "APP03",
+      "folder": "APP03_rohan_deshmukh",
+      "scenario": "missing_payslip",
+      "scenario_description": "Only 2 of 3 required monthly payslips provided (November 2025 payslip missing).",
+      "borrower": {
+        "name": "Rohan Deshmukh",
+        "pan": "CDEFG6341R",
+        "city": "Pune, Maharashtra",
+        "employment_type": "salaried",
+        "employer_name": "Deccan Logistics Solutions Pvt Ltd",
+        "designation": "Operations Lead"
+      },
+      "loan_request": {
+        "currency": "INR",
+        "proposed_loan_amount_inr": 3600000,
+        "property_value_inr": 4800000
+      },
+      "ground_truth_financials": {
+        "monthly_gross_income_inr": 110000.0,
+        "monthly_net_payslip_inr": 94500,
+        "annual_form16_gross_inr": 1320000,
+        "existing_monthly_emi_inr": 5200.0
+      },
+      "available_documents": {
+        "payslips": [
+          "data/synthetic/applications/APP03_rohan_deshmukh/payslip_1_october_2025.pdf",
+          "data/synthetic/applications/APP03_rohan_deshmukh/payslip_2_december_2025.pdf"
+        ],
+        "bank_statement": "data/synthetic/applications/APP03_rohan_deshmukh/bank_statement_oct_dec_2025.pdf",
+        "form_16": "data/synthetic/applications/APP03_rohan_deshmukh/form16_fy2024_25.pdf"
+      },
+      "requires_ocr": false,
+      "expected_discrepancies": [
+        {
+          "type": "missing_payslip",
+          "severity": "medium",
+          "details": "Only 2 payslips uploaded (October 2025, December 2025); November 2025 payslip is missing."
+        }
+      ]
+    },
+    {
+      "application_id": "APP04",
+      "folder": "APP04_sneha_kulkarni",
+      "scenario": "irregular_salary_credits",
+      "scenario_description": "Salary credits in bank statement are delayed, split into partial tranches, and December credit is missing as of 31-Dec-2025.",
+      "borrower": {
+        "name": "Sneha Kulkarni",
+        "pan": "DEFGH7452N",
+        "city": "Hyderabad, Telangana",
+        "employment_type": "salaried",
+        "employer_name": "Narmada Consumer Brands Pvt Ltd",
+        "designation": "Brand Marketing Manager"
+      },
+      "loan_request": {
+        "currency": "INR",
+        "proposed_loan_amount_inr": 3000000,
+        "property_value_inr": 4200000
+      },
+      "ground_truth_financials": {
+        "monthly_gross_income_inr": 95000.0,
+        "monthly_net_payslip_inr": 82000,
+        "annual_form16_gross_inr": 1140000,
+        "existing_monthly_emi_inr": 0.0
+      },
+      "available_documents": {
+        "payslips": [
+          "data/synthetic/applications/APP04_sneha_kulkarni/payslip_1_october_2025.pdf",
+          "data/synthetic/applications/APP04_sneha_kulkarni/payslip_2_november_2025.pdf",
+          "data/synthetic/applications/APP04_sneha_kulkarni/payslip_3_december_2025.pdf"
+        ],
+        "bank_statement": "data/synthetic/applications/APP04_sneha_kulkarni/bank_statement_oct_dec_2025.pdf",
+        "form_16": "data/synthetic/applications/APP04_sneha_kulkarni/form16_fy2024_25.pdf"
+      },
+      "requires_ocr": false,
+      "expected_discrepancies": [
+        {
+          "type": "irregular_salary_credits",
+          "severity": "high",
+          "details": "October salary credited late on 09-Nov-2025; November salary split into two tranches (04-Dec and 18-Dec); December salary missing by statement end."
+        }
+      ]
+    },
+    {
+      "application_id": "APP05",
+      "folder": "APP05_karthik_subramanian",
+      "scenario": "high_existing_emi",
+      "scenario_description": "High existing monthly loan EMIs (Rs. 68,500/month across 3 loans, ~59.8% of net pay).",
+      "borrower": {
+        "name": "Karthik Subramanian",
+        "pan": "EFGHJ8563P",
+        "city": "Chennai, Tamil Nadu",
+        "employment_type": "salaried",
+        "employer_name": "Coromandel Systems Pvt Ltd",
+        "designation": "Principal Architect"
+      },
+      "loan_request": {
+        "currency": "INR",
+        "proposed_loan_amount_inr": 4800000,
+        "property_value_inr": 6200000
+      },
+      "ground_truth_financials": {
+        "monthly_gross_income_inr": 135000.0,
+        "monthly_net_payslip_inr": 114500,
+        "annual_form16_gross_inr": 1620000,
+        "existing_monthly_emi_inr": 68500.0
+      },
+      "available_documents": {
+        "payslips": [
+          "data/synthetic/applications/APP05_karthik_subramanian/payslip_1_october_2025.pdf",
+          "data/synthetic/applications/APP05_karthik_subramanian/payslip_2_november_2025.pdf",
+          "data/synthetic/applications/APP05_karthik_subramanian/payslip_3_december_2025.pdf"
+        ],
+        "bank_statement": "data/synthetic/applications/APP05_karthik_subramanian/bank_statement_oct_dec_2025.pdf",
+        "form_16": "data/synthetic/applications/APP05_karthik_subramanian/form16_fy2024_25.pdf"
+      },
+      "requires_ocr": false,
+      "expected_discrepancies": [
+        {
+          "type": "high_existing_emi",
+          "severity": "high",
+          "details": "Existing recurring loan EMIs total Rs. 68,500.00/month (~59.8% of Rs. 1,14,500.00 net pay), causing FOIR/DTI breach with proposed mortgage."
+        }
+      ]
+    },
+    {
+      "application_id": "APP06",
+      "folder": "APP06_meera_agarwal",
+      "scenario": "self_employed",
+      "scenario_description": "Self-employed proprietor with business current account credits; no employer payslips or Form 16.",
+      "borrower": {
+        "name": "Meera Agarwal",
+        "pan": "FGHJK9124L",
+        "city": "Jaipur, Rajasthan",
+        "employment_type": "self_employed",
+        "employer_name": "Agarwal Design & Architecture Studio",
+        "designation": "Proprietor & Principal Architect"
+      },
+      "loan_request": {
+        "currency": "INR",
+        "proposed_loan_amount_inr": 4200000,
+        "property_value_inr": 5800000
+      },
+      "ground_truth_financials": {
+        "monthly_gross_income_inr": null,
+        "monthly_net_payslip_inr": null,
+        "annual_form16_gross_inr": null,
+        "existing_monthly_emi_inr": 0.0,
+        "three_month_gross_business_receipts_inr": 555000.0,
+        "three_month_business_expenses_inr": 176000.0,
+        "three_month_net_business_income_inr": 379000.0,
+        "monthly_gross_business_receipts_inr": 185000.0,
+        "monthly_business_expenses_inr": 58666.67,
+        "estimated_monthly_net_business_income_inr": 126333.33
+      },
+      "available_documents": {
+        "payslips": [],
+        "bank_statement": "data/synthetic/applications/APP06_meera_agarwal/bank_statement_oct_dec_2025.pdf",
+        "form_16": null
+      },
+      "requires_ocr": false,
+      "expected_discrepancies": [
+        {
+          "type": "self_employed_income_verification_required",
+          "severity": "medium",
+          "details": "Self-employed applicant has no payslips or Form 16; requires 2-3 years ITR, Computation of Income, and audited P&L."
+        }
+      ]
+    },
+    {
+      "application_id": "APP07",
+      "folder": "APP07_siddharth_verma",
+      "scenario": "form16_payslip_mismatch",
+      "scenario_description": "Annualized payslip gross is Rs. 19,20,000, whereas Form 16 reports only Rs. 12,60,000.",
+      "borrower": {
+        "name": "Siddharth Verma",
+        "pan": "GHJKL2034D",
+        "city": "Gurugram, Haryana",
+        "employment_type": "salaried",
+        "employer_name": "Vindhya Infra Projects Ltd",
+        "designation": "Finance Controller"
+      },
+      "loan_request": {
+        "currency": "INR",
+        "proposed_loan_amount_inr": 5500000,
+        "property_value_inr": 7500000
+      },
+      "ground_truth_financials": {
+        "monthly_gross_income_inr": 160000.0,
+        "monthly_net_payslip_inr": 133000,
+        "annual_form16_gross_inr": 1260000,
+        "existing_monthly_emi_inr": 9500.0
+      },
+      "available_documents": {
+        "payslips": [
+          "data/synthetic/applications/APP07_siddharth_verma/payslip_1_october_2025.pdf",
+          "data/synthetic/applications/APP07_siddharth_verma/payslip_2_november_2025.pdf",
+          "data/synthetic/applications/APP07_siddharth_verma/payslip_3_december_2025.pdf"
+        ],
+        "bank_statement": "data/synthetic/applications/APP07_siddharth_verma/bank_statement_oct_dec_2025.pdf",
+        "form_16": "data/synthetic/applications/APP07_siddharth_verma/form16_fy2024_25.pdf"
+      },
+      "requires_ocr": false,
+      "expected_discrepancies": [
+        {
+          "type": "form16_payslip_income_mismatch",
+          "severity": "high",
+          "details": "Annualized payslip gross is Rs. 19,20,000.00 vs Form 16 gross salary of Rs. 12,60,000.00 (34.38% variance)."
+        }
+      ]
+    },
+    {
+      "application_id": "APP08",
+      "folder": "APP08_ananya_chatterjee",
+      "scenario": "multiple_bank_credits",
+      "scenario_description": "Bank statement contains salary credits plus multiple recurring non-salary credits (rental, freelance, transfers).",
+      "borrower": {
+        "name": "Ananya Chatterjee",
+        "pan": "HJKLM3145B",
+        "city": "Kolkata, West Bengal",
+        "employment_type": "salaried",
+        "employer_name": "Hooghly Analytics Pvt Ltd",
+        "designation": "Lead Data Scientist"
+      },
+      "loan_request": {
+        "currency": "INR",
+        "proposed_loan_amount_inr": 3800000,
+        "property_value_inr": 5000000
+      },
+      "ground_truth_financials": {
+        "monthly_gross_income_inr": 120000.0,
+        "monthly_net_payslip_inr": 102500,
+        "annual_form16_gross_inr": 1440000,
+        "existing_monthly_emi_inr": 0.0
+      },
+      "available_documents": {
+        "payslips": [
+          "data/synthetic/applications/APP08_ananya_chatterjee/payslip_1_october_2025.pdf",
+          "data/synthetic/applications/APP08_ananya_chatterjee/payslip_2_november_2025.pdf",
+          "data/synthetic/applications/APP08_ananya_chatterjee/payslip_3_december_2025.pdf"
+        ],
+        "bank_statement": "data/synthetic/applications/APP08_ananya_chatterjee/bank_statement_oct_dec_2025.pdf",
+        "form_16": "data/synthetic/applications/APP08_ananya_chatterjee/form16_fy2024_25.pdf"
+      },
+      "requires_ocr": false,
+      "expected_discrepancies": [
+        {
+          "type": "multiple_unverified_bank_credits",
+          "severity": "medium",
+          "details": "Multiple non-salary credits (rental income Rs. 22,000/mo, freelance Rs. 35,000-38,000, cash deposit Rs. 25,000) require source verification."
+        }
+      ]
+    },
+    {
+      "application_id": "APP09",
+      "folder": "APP09_devansh_patel",
+      "scenario": "missing_bank_statement",
+      "scenario_description": "Payslips and Form 16 are provided, but the mandatory 3-month bank statement is missing.",
+      "borrower": {
+        "name": "Devansh Patel",
+        "pan": "JKLMN4256T",
+        "city": "Ahmedabad, Gujarat",
+        "employment_type": "salaried",
+        "employer_name": "Sabarmati Chemicals Ltd",
+        "designation": "Regional Sales Manager"
+      },
+      "loan_request": {
+        "currency": "INR",
+        "proposed_loan_amount_inr": 3200000,
+        "property_value_inr": 4400000
+      },
+      "ground_truth_financials": {
+        "monthly_gross_income_inr": 105000.0,
+        "monthly_net_payslip_inr": 90000,
+        "annual_form16_gross_inr": 1260000,
+        "existing_monthly_emi_inr": 0.0
+      },
+      "available_documents": {
+        "payslips": [
+          "data/synthetic/applications/APP09_devansh_patel/payslip_1_october_2025.pdf",
+          "data/synthetic/applications/APP09_devansh_patel/payslip_2_november_2025.pdf",
+          "data/synthetic/applications/APP09_devansh_patel/payslip_3_december_2025.pdf"
+        ],
+        "bank_statement": null,
+        "form_16": "data/synthetic/applications/APP09_devansh_patel/form16_fy2024_25.pdf"
+      },
+      "requires_ocr": false,
+      "expected_discrepancies": [
+        {
+          "type": "missing_bank_statement",
+          "severity": "high",
+          "details": "Bank statement is missing; salary credit verification and existing EMI obligations cannot be confirmed."
+        }
+      ]
+    },
+    {
+      "application_id": "APP10",
+      "folder": "APP10_vikram_joshi",
+      "scenario": "scanned_ocr_required",
+      "scenario_description": "All submitted PDFs are image-based scanned documents with no embedded text layer, requiring OCR.",
+      "borrower": {
+        "name": "Vikram Joshi",
+        "pan": "KLMNP5367V",
+        "city": "Indore, Madhya Pradesh",
+        "employment_type": "salaried",
+        "employer_name": "Malwa Precision Engineering Pvt Ltd",
+        "designation": "Engineering Manager"
+      },
+      "loan_request": {
+        "currency": "INR",
+        "proposed_loan_amount_inr": 3500000,
+        "property_value_inr": 4600000
+      },
+      "ground_truth_financials": {
+        "monthly_gross_income_inr": 125000.0,
+        "monthly_net_payslip_inr": 106500,
+        "annual_form16_gross_inr": 1500000,
+        "existing_monthly_emi_inr": 4500.0
+      },
+      "available_documents": {
+        "payslips": [
+          "data/synthetic/applications/APP10_vikram_joshi/payslip_1_october_2025.pdf",
+          "data/synthetic/applications/APP10_vikram_joshi/payslip_2_november_2025.pdf",
+          "data/synthetic/applications/APP10_vikram_joshi/payslip_3_december_2025.pdf"
+        ],
+        "bank_statement": "data/synthetic/applications/APP10_vikram_joshi/bank_statement_oct_dec_2025.pdf",
+        "form_16": "data/synthetic/applications/APP10_vikram_joshi/form16_fy2024_25.pdf"
+      },
+      "requires_ocr": true,
+      "expected_discrepancies": [
+        {
+          "type": "scanned_document_ocr_required",
+          "severity": "low",
+          "details": "Submitted PDFs are image-only scans without a digital text layer; OCR pipeline required before extraction."
+        }
+      ]
+    }
+  ]
+}
